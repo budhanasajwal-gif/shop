@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PremiumStars • Official Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap');
+        
+        :root {
+            --tg-theme-bg-color: #0f172a;
+            --tg-theme-text-color: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .tg-dark {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        
+        .package-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .package-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .section-header {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -.025em;
+        }
+        
+        .mini-app-header {
+            background: linear-gradient(135deg, #1e2937, #0f172a);
+        }
+        
+        .trust-badge {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .telegram-btn {
+            background: #229ED9;
+            color: white;
+            transition: all 0.2s;
+        }
+        
+        .telegram-btn:hover {
+            background: #1a7cb8;
+        }
+        
+        .price {
+            font-size: 1.65rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="tg-dark">
+    <!-- Header -->
+    <div class="mini-app-header sticky top-0 z-50 px-4 py-3 flex items-center justify-between border-b border-slate-700">
+        <div class="flex items-center gap-x-3">
+            <div class="w-11 h-11 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-2xl flex items-center justify-center shadow-lg">
+                <i class="fas fa-gem text-white text-3xl"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-extrabold tracking-tighter">PremiumStars</h1>
+                <p class="text-xs text-emerald-400 font-medium">OFFICIAL SHOP</p>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-x-2 bg-slate-800 px-3 py-1.5 rounded-3xl border border-slate-700">
+            <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center">
+                <i class="fas fa-check text-white text-xs"></i>
+            </div>
+            <div class="text-sm">
+                <span class="font-semibold">30K+</span><br>
+                <span class="text-[10px] text-slate-400 -mt-1">Subscribers</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="px-4 pt-6 pb-4">
+        <div class="text-center">
+            <div class="inline-flex items-center gap-x-2 bg-slate-800 border border-slate-700 rounded-full px-4 py-1 mb-4">
+                <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                <span class="text-emerald-400 text-xs font-semibold tracking-wider">VERIFIED YOUTUBER</span>
+            </div>
+            
+            <h2 class="text-4xl font-extrabold tracking-tighter leading-none mb-2">Telegram Premium<br>&amp; Stars</h2>
+            <p class="text-slate-400 text-lg">Direct USDT (TRC20) se khariden<br><span class="text-emerald-400 font-semibold">30K+ YouTubers ke trusted seller</span></p>
+        </div>
+    </div>
+
+    <!-- Trust Bar -->
+    <div class="px-4 mb-6">
+        <div class="flex items-center justify-center gap-x-6 text-xs">
+            <div class="flex items-center gap-x-1.5">
+                <i class="fas fa-shield-halved text-emerald-400"></i>
+                <span class="font-medium text-slate-300">On-Chain Verified</span>
+            </div>
+            <div class="flex items-center gap-x-1.5">
+                <i class="fas fa-clock text-emerald-400"></i>
+                <span class="font-medium text-slate-300">24h Delivery</span>
+            </div>
+            <div class="flex items-center gap-x-1.5">
+                <i class="fas fa-user-check text-emerald-400"></i>
+                <span class="font-medium text-slate-300">30K+ Trust</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Packages -->
+    <div class="px-4">
+        <!-- Premium -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-4 px-1">
+                <div>
+                    <span class="section-header">Telegram Premium</span>
+                    <p class="text-xs text-slate-400">Gift directly to your account</p>
+                </div>
+                <div class="text-xs px-3 py-1 bg-emerald-900/50 text-emerald-400 rounded-full font-medium">Most Popular</div>
+            </div>
+            
+            <div id="premium-grid" class="grid grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Stars -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-4 px-1">
+                <div>
+                    <span class="section-header">Telegram Stars</span>
+                    <p class="text-xs text-slate-400">For Mini Apps &amp; Bots</p>
+                </div>
+            </div>
+            
+            <div id="stars-grid" class="grid grid-cols-2 gap-3"></div>
+        </div>
+    </div>
+
+    <!-- How it Works -->
+    <div class="px-4 py-6 bg-slate-900/60 border-y border-slate-700">
+        <h3 class="section-header px-1 mb-4">Kaise Kaam Karta Hai?</h3>
+        
+        <div class="space-y-4">
+            <div class="flex gap-4">
+                <div class="w-8 h-8 flex-shrink-0 bg-emerald-500 text-white rounded-2xl flex items-center justify-center font-bold text-sm">1</div>
+                <div class="flex-1 pt-0.5">
+                    <div class="font-semibold">Package select karo</div>
+                    <div class="text-xs text-slate-400">Premium ya Stars — jo bhi chahiye</div>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <div class="w-8 h-8 flex-shrink-0 bg-emerald-500 text-white rounded-2xl flex items-center justify-center font-bold text-sm">2</div>
+                <div class="flex-1 pt-0.5">
+                    <div class="font-semibold">USDT (TRC20) bhejo</div>
+                    <div class="text-xs text-slate-400">Wallet address + exact amount</div>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <div class="w-8 h-8 flex-shrink-0 bg-emerald-500 text-white rounded-2xl flex items-center justify-center font-bold text-sm">3</div>
+                <div class="flex-1 pt-0.5">
+                    <div class="font-semibold">Tx Hash submit karo</div>
+                    <div class="text-xs text-slate-400">Mini app mein form fill karo</div>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <div class="w-8 h-8 flex-shrink-0 bg-emerald-500 text-white rounded-2xl flex items-center justify-center font-bold text-sm">4</div>
+                <div class="flex-1 pt-0.5">
+                    <div class="font-semibold">24 ghante mein deliver</div>
+                    <div class="text-xs text-slate-400">Premium gift + Stars send</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trust Section -->
+    <div class="px-4 py-7">
+        <div class="trust-badge rounded-3xl p-4 flex items-start gap-3">
+            <i class="fas fa-youtube text-3xl text-emerald-400 mt-0.5"></i>
+            <div>
+                <div class="font-bold text-emerald-300">30,000+ YouTube Subscribers</div>
+                <div class="text-xs text-emerald-300/80">Main aapka trusted seller hoon. Mera channel check karo — real proofs hain.</div>
+                <button onclick="window.open('https://youtube.com/@YOUR_CHANNEL', '_blank')" 
+                        class="mt-3 text-xs px-4 py-1.5 bg-emerald-500 hover:bg-emerald-600 transition-colors text-white rounded-2xl font-semibold flex items-center gap-x-2 text-[13px]">
+                    <i class="fab fa-youtube"></i> 
+                    <span>Watch Proof Videos</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="px-4 pb-8 text-center text-[10px] text-slate-500">
+        Operated by <span class="font-semibold text-slate-300">[YOUR YOUTUBE CHANNEL NAME]</span><br>
+        All payments verified on Tronscan • Independent reseller
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" onclick="if (event.target.id === 'checkout-modal') closeModal()" class="hidden fixed inset-0 bg-black/80 z-[100] flex items-end">
+        <div onclick="event.stopImmediatePropagation()" class="bg-slate-900 w-full rounded-t-3xl p-5 max-h-[92vh] overflow-y-auto">
+            
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <span id="modal-package-name" class="font-extrabold text-2xl"></span>
+                    <div id="modal-package-subtitle" class="text-emerald-400 text-sm font-medium"></div>
+                </div>
+                <button onclick="closeModal()" class="w-9 h-9 flex items-center justify-center text-3xl text-slate-400 hover:text-white">×</button>
+            </div>
+
+            <!-- Price -->
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 mb-5 flex items-baseline justify-between">
+                <div>
+                    <div class="text-xs text-slate-400">Total Price</div>
+                    <div id="modal-price" class="price text-white font-extrabold"></div>
+                </div>
+                <div class="text-right">
+                    <div class="text-xs text-emerald-400 font-medium">USDT (TRC20)</div>
+                </div>
+            </div>
+
+            <!-- Payment Info -->
+            <div class="mb-5">
+                <div class="text-xs font-semibold text-slate-300 mb-2 px-1">PAYMENT ADDRESS</div>
+                
+                <div class="bg-slate-950 border border-slate-700 rounded-2xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="font-mono text-xs break-all text-emerald-300" id="wallet-address">TTWYTUp1VEbTkQJcwnmujwsfKJ6Ud3Y3au</div>
+                        <button onclick="copyWallet()" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-xs rounded-xl flex items-center gap-x-1">
+                            <i class="fas fa-copy"></i> <span class="font-medium">Copy</span>
+                        </button>
+                    </div>
+                    
+                    <!-- QR Code -->
+                    <div class="flex justify-center my-3">
+                        <div id="qrcode" class="p-3 bg-white rounded-2xl"></div>
+                    </div>
+                    
+                    <div class="text-center text-xs text-slate-400">Scan with TronLink / Trust Wallet</div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs font-semibold px-1 text-slate-300">Transaction Hash (TxID)</label>
+                    <input id="tx-hash" type="text" placeholder="0x..." 
+                           class="w-full bg-slate-800 border border-slate-700 focus:border-emerald-500 text-sm rounded-2xl px-4 py-3 font-mono">
+                </div>
+                
+                <div>
+                    <label class="text-xs font-semibold px-1 text-slate-300">Your Telegram Username</label>
+                    <input id="tg-username" type="text" 
+                           class="w-full bg-slate-800 border border-slate-700 focus:border-emerald-500 text-sm rounded-2xl px-4 py-3">
+                </div>
+                
+                <div>
+                    <label class="text-xs font-semibold px-1 text-slate-300">Notes (optional)</label>
+                    <textarea id="notes" rows="2" placeholder="Any special request..." 
+                              class="w-full bg-slate-800 border border-slate-700 focus:border-emerald-500 text-sm rounded-2xl px-4 py-3"></textarea>
+                </div>
+            </div>
+
+            <button onclick="submitOrder()" 
+                    class="mt-6 w-full telegram-btn py-4 rounded-3xl font-extrabold text-lg flex items-center justify-center gap-x-3 shadow-xl">
+                <i class="fas fa-check-circle"></i>
+                <span>SUBMIT ORDER &amp; CLOSE</span>
+            </button>
+            
+            <div class="text-center mt-3 text-xs text-slate-500">We verify on Tronscan within minutes</div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind config
+        function initTailwind() {
+            document.documentElement.style.setProperty('--tg-theme-bg-color', '#0f172a');
+        }
+        
+        let tg = window.Telegram.WebApp;
+        let currentPackage = null;
+        
+        // Packages Data
+        const packages = {
+            premium: [
+                { id: 'prem-1', name: '1 Month Premium', price: 5.5, duration: '30 days', popular: false, desc: 'Ad-free • Exclusive Stickers • 4K Videos' },
+                { id: 'prem-3', name: '3 Months Premium', price: 15, duration: '90 days', popular: true, desc: 'Best Value • Double Limits' },
+                { id: 'prem-6', name: '6 Months Premium', price: 28, duration: '180 days', popular: false, desc: 'Maximum Savings' },
+                { id: 'prem-12', name: '12 Months Premium', price: 52, duration: '365 days', popular: false, desc: 'Full Year Access' }
+            ],
+            stars: [
+                { id: 'stars-100', name: '100 Stars', price: 2, duration: '100 Stars', popular: false, desc: 'For Mini Apps & Bots' },
+                { id: 'stars-250', name: '250 Stars', price: 4.75, duration: '250 Stars', popular: true, desc: 'Popular Choice' },
+                { id: 'stars-500', name: '500 Stars', price: 9, duration: '500 Stars', popular: false, desc: 'Best Value' },
+                { id: 'stars-1000', name: '1000 Stars', price: 17, duration: '1000 Stars', popular: false, desc: 'Maximum Stars' }
+            ]
+        };
+        
+        function renderPackages() {
+            // Premium
+            const premGrid = document.getElementById('premium-grid');
+            premGrid.innerHTML = '';
+            
+            packages.premium.forEach(pkg => {
+                const card = document.createElement('div');
+                card.className = `package-card bg-slate-800 border border-slate-700 hover:border-emerald-500 rounded-3xl p-4 cursor-pointer ${pkg.popular ? 'ring-2 ring-emerald-500' : ''}`;
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <div class="font-extrabold text-lg">${pkg.name}</div>
+                            <div class="text-xs text-slate-400">${pkg.duration}</div>
+                        </div>
+                        ${pkg.popular ? `<div class="text-[10px] px-2 py-0.5 bg-emerald-500 text-white rounded-full font-bold">POPULAR</div>` : ''}
+                    </div>
+                    
+                    <div class="mt-4 flex items-baseline">
+                        <span class="text-3xl font-extrabold">${pkg.price}</span>
+                        <span class="text-sm text-slate-400 ml-1">USDT</span>
+                    </div>
+                    
+                    <div class="mt-3 text-xs text-emerald-300 line-clamp-2">${pkg.desc}</div>
+                    
+                    <div class="mt-4 text-xs font-semibold text-emerald-400 flex items-center gap-x-1">
+                        <i class="fas fa-gift"></i> 
+                        <span>Gift to your account</span>
+                    </div>
+                `;
+                
+                card.onclick = () => openCheckout(pkg, 'premium');
+                premGrid.appendChild(card);
+            });
+            
+            // Stars
+            const starsGrid = document.getElementById('stars-grid');
+            starsGrid.innerHTML = '';
+            
+            packages.stars.forEach(pkg => {
+                const card = document.createElement('div');
+                card.className = `package-card bg-slate-800 border border-slate-700 hover:border-amber-500 rounded-3xl p-4 cursor-pointer ${pkg.popular ? 'ring-2 ring-amber-500' : ''}`;
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <div class="font-extrabold text-lg">${pkg.name}</div>
+                            <div class="text-xs text-slate-400">${pkg.duration}</div>
+                        </div>
+                        ${pkg.popular ? `<div class="text-[10px] px-2 py-0.5 bg-amber-500 text-white rounded-full font-bold">POPULAR</div>` : ''}
+                    </div>
+                    
+                    <div class="mt-4 flex items-baseline">
+                        <span class="text-3xl font-extrabold">${pkg.price}</span>
+                        <span class="text-sm text-slate-400 ml-1">USDT</span>
+                    </div>
+                    
+                    <div class="mt-3 text-xs text-emerald-300 line-clamp-2">${pkg.desc}</div>
+                    
+                    <div class="mt-4 text-xs font-semibold text-amber-400 flex items-center gap-x-1">
+                        <i class="fas fa-star"></i> 
+                        <span>Instant delivery</span>
+                    </div>
+                `;
+                
+                card.onclick = () => openCheckout(pkg, 'stars');
+                starsGrid.appendChild(card);
+            });
+        }
+        
+        function openCheckout(pkg, type) {
+            currentPackage = { ...pkg, type };
+            
+            document.getElementById('modal-package-name').innerHTML = pkg.name;
+            document.getElementById('modal-package-subtitle').innerHTML = pkg.duration;
+            document.getElementById('modal-price').innerHTML = `${pkg.price} <span class="text-base font-medium">USDT</span>`;
+            
+            // Set username from Telegram
+            const user = tg.initDataUnsafe?.user;
+            if (user) {
+                document.getElementById('tg-username').value = user.username ? '@' + user.username : user.first_name;
+            }
+            
+            // Generate QR Code
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+            
+            new QRCode(qrContainer, {
+                text: "TTWYTUp1VEbTkQJcwnmujwsfKJ6Ud3Y3au",
+                width: 140,
+                height: 140,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+            
+            document.getElementById('checkout-modal').classList.remove('hidden');
+            document.getElementById('checkout-modal').classList.add('flex');
+        }
+        
+        function closeModal() {
+            document.getElementById('checkout-modal').classList.remove('flex');
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+        
+        function copyWallet() {
+            navigator.clipboard.writeText("TTWYTUp1VEbTkQJcwnmujwsfKJ6Ud3Y3au").then(() => {
+                const originalText = event.currentTarget ? event.currentTarget.innerHTML : '';
+                const btns = document.querySelectorAll('#checkout-modal button');
+                btns.forEach(btn => {
+                    if (btn.innerText.includes('Copy')) {
+                        const orig = btn.innerHTML;
+                        btn.innerHTML = `<i class="fas fa-check"></i> Copied!`;
+                        setTimeout(() => btn.innerHTML = orig, 1800);
+                    }
+                });
+            });
+        }
+        
+        function submitOrder() {
+            const txHash = document.getElementById('tx-hash').value.trim();
+            const username = document.getElementById('tg-username').value.trim();
+            const notes = document.getElementById('notes').value.trim();
+            
+            if (!txHash) {
+                alert("Please enter Transaction Hash (TxID)");
+                return;
+            }
+            
+            const user = tg.initDataUnsafe?.user || {};
+            
+            const orderData = {
+                type: "new_order",
+                package_id: currentPackage.id,
+                package_name: currentPackage.name,
+                price: currentPackage.price,
+                tx_hash: txHash,
+                telegram_id: user.id || "unknown",
+                telegram_username: username || user.username,
+                notes: notes || "",
+                timestamp: new Date().toISOString()
+            };
+            
+            // Show success
+            const modalContent = document.querySelector('#checkout-modal > div');
+            modalContent.innerHTML = `
+                <div class="text-center py-8">
+                    <div class="w-20 h-20 mx-auto bg-emerald-500/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-check-circle text-emerald-400 text-6xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold">Order Placed Successfully!</h3>
+                    <p class="text-emerald-300 mt-2">Order #TG-${Date.now().toString().slice(-8)}</p>
+                    
+                    <div class="mt-6 text-sm text-slate-300 max-w-xs mx-auto">
+                        We will verify your transaction on Tronscan within minutes.<br>
+                        Premium/Stars will be delivered in <span class="font-semibold">1-24 hours</span>.
+                    </div>
+                    
+                    <button onclick="finishOrder()" 
+                            class="mt-8 px-10 py-3 bg-emerald-600 hover:bg-emerald-700 transition-colors text-white rounded-3xl font-extrabold">
+                        CLOSE &amp; RETURN TO CHAT
+                    </button>
+                </div>
+            `;
+            
+            // Send data to bot
+            setTimeout(() => {
+                tg.sendData(JSON.stringify(orderData));
+            }, 800);
+        }
+        
+        function finishOrder() {
+            tg.close();
+        }
+        
+        function initTelegram() {
+            if (tg) {
+                tg.ready();
+                tg.expand();
+                
+                // Set theme
+                if (tg.colorScheme === 'dark') {
+                    document.body.classList.add('tg-dark');
+                }
+                
+                // Welcome message
+                const user = tg.initDataUnsafe?.user;
+                if (user) {
+                    console.log('%c[Mini App] Welcome ' + (user.first_name || 'User'), 'color:#64748b');
+                }
+            }
+        }
+        
+        // Init everything
+        function initApp() {
+            initTailwind();
+            renderPackages();
+            initTelegram();
+            
+            // Demo: Show welcome toast after 3s (optional)
+            setTimeout(() => {
+                if (tg && tg.initDataUnsafe?.user) {
+                    // console.log already done
+                }
+            }, 3000);
+            
+            // Easter egg - click logo to show channel info
+            const logo = document.querySelector('.mini-app-header');
+            if (logo) {
+                logo.onclick = () => {
+                    alert("This shop is run by a verified YouTuber with 30K+ subscribers. All transactions are 100% transparent.");
+                };
+            }
+            
+            console.log('%c[PremiumStars Mini App] Professional version loaded successfully', 'color:#10b981');
+        }
+        
+        window.onload = initApp;
+    </script>
+</body>
+</html>
